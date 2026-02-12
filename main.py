@@ -2,7 +2,7 @@
 from checkmate import checkmate
 
 def main():
-    #====Board for testing====
+    #====Board for staff testing====
     validBoard = """\
     R...
     .K..
@@ -10,12 +10,37 @@ def main():
     ....\
     """
 
+    #====Board for test case====
+    
     notSquareBoard = """\
     .R..
     ..K.
     ...P
     ...\
     """
+
+    boardNoking = """\
+    .R..
+    ....
+    ....
+    ....\
+    """
+
+    boardkingkern1 = """\
+    .R..
+    ..K.
+    .K..
+    ....\
+    """
+
+    boardOnlyking = """\
+    ....
+    ....
+    .K..
+    ....\
+    """
+
+    notstrboard = [".K", ".P"]
 
     emptyBoard=""
 
@@ -31,8 +56,25 @@ def main():
     ..@.......
     ..........\
     """
-    #====Board for testing====
-    checkmate(validBoard)
 
+    maiDoncheck = """\
+    B...
+    .P..
+    ..K.
+    ....\
+    """
+
+    #====Board for testing====
+    # checkmate(validBoard)
+
+    # ====Board for test case====
+    checkmate(notSquareBoard)
+    checkmate(boardNoking)
+    checkmate(boardkingkern1)
+    checkmate(boardOnlyking)
+    checkmate(notstrboard)
+    checkmate(emptyBoard)
+    checkmate(bigBoard)
+    checkmate(maiDoncheck)
 if __name__ == "__main__":
     main()

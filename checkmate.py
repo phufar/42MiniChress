@@ -4,6 +4,7 @@ pieces = ['.', 'P', 'R', 'B', 'Q', 'K']
 #core checkmate method
 def checkmate(board):
     try:
+        print(board)
         boardArr = BoardStringToArray(board)
         kingPos = ValidatePiece(boardArr)
         
@@ -59,6 +60,10 @@ def BoardStringToArray(board):
 #return: int[] kingPos
 def ValidatePiece(boardArr):
     kCounter = 0
+    qCounter = 0
+    rCounter = 0
+    bCounter = 0
+    pCounter = 0
     kingPos = [] 
     for i in range(len(boardArr)):
         for j in range(len(boardArr[i])):
@@ -73,10 +78,26 @@ def ValidatePiece(boardArr):
                 kCounter += 1
                 #King's position [row, col]
                 kingPos = [i, j]
+            if element == 'Q':
+                qCounter += 1
+            if element == 'R':
+                rCounter += 1
+            if element == 'B':
+                bCounter += 1
+            if element == 'P':
+                pCounter += 1
    
     #check for multiple King 
     if kCounter > 1:
         raise Exception("More than one King")
+    if qCounter > 1:
+        raise Exception("More than one Queen")
+    if rCounter > 2:
+        raise Exception("More than two Rooks")
+    if bCounter > 2:
+        raise Exception("More than two Bishops")
+    if pCounter > 8:
+        raise Exception("More than eight Pawns")
     
     #check does board have no King
     if kCounter == 0:
